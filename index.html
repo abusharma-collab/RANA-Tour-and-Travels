@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rana Tour & Travel – Himachal Pradesh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e4a;
+    --deep: #0f1d2e;
+    --amber: #e07b2a;
+    --gold: #f0a830;
+    --cream: #faf6ef;
+    --pine: #2d5a3d;
+    --snow: #ffffff;
+    --mist: #e8eef5;
+    --text: #2c3e50;
+    --light-text: #6b7c93;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(15, 29, 46, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 16px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--amber);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: var(--amber);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--snow);
+    line-height: 1.1;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: var(--snow) !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(224,123,42,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(26,46,74,0.8) 0%, transparent 50%),
+      linear-gradient(135deg, #0f1d2e 0%, #1a2e4a 50%, #0f2518 100%);
+  }
+
+  /* Mountain SVG scene */
+  .mountain-scene {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60%; height: 80%;
+    opacity: 0.18;
+  }
+
+  .stars {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.9; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 120px 8% 80px;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(224,123,42,0.2);
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--snow);
+    line-height: 1.05;
+    margin-bottom: 8px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title .highlight {
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--amber), var(--gold));
+    color: var(--deep);
+    padding: 15px 36px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(224,123,42,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(224,123,42,0.55);
+  }
+
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 15px 36px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(224,123,42,0.08);
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 48px; right: 8%;
+    display: flex; gap: 40px;
+    animation: fadeUp 1s 0.5s ease both;
+    z-index: 2;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    z-index: 2;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 8%; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-title em { color: var(--amber); font-style: italic; }
+
+  .section-divider {
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, var(--amber), var(--gold));
+    border-radius: 2px;
+    margin-bottom: 48px;
+  }
+
+  /* ── FLEET ── */
+  #fleet { background: var(--snow); }
+
+  .fleet-intro {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .fleet-card {
+    background: var(--cream);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(26,46,74,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .fleet-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(26,46,74,0.12);
+  }
+
+  .fleet-card-icon {
+    background: linear-gradient(135deg, var(--navy), #2a4a6b);
+    padding: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    min-height: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fleet-card-icon::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: rgba(224,123,42,0.15);
+    border-radius: 50%;
+  }
+
+  .fleet-card-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--amber);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .fleet-card-body {
+    padding: 24px;
+  }
+
+  .fleet-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .fleet-card-desc {
+    font-size: 0.88rem;
+    color: var(--light-text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .fleet-capacity {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--pine);
+  }
+
+  /* ── DESTINATIONS ── */
+  #destinations {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--deep) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #destinations::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(224,123,42,0.1) 0%, transparent 60%);
+  }
+
+  #destinations .section-title { color: white; }
+  #destinations .section-label { color: var(--gold); }
+
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    position: relative; z-index: 1;
+  }
+
+  .dest-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .dest-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--amber);
+    transform: translateY(-4px);
+  }
+
+  .dest-icon { font-size: 2.2rem; margin-bottom: 14px; }
+
+  .dest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .dest-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-box-main {
+    background: linear-gradient(135deg, var(--navy), #2a4a6b);
+    border-radius: 20px;
+    padding: 56px 40px;
+    text-align: center;
+    color: white;
+  }
+
+  .about-logo-placeholder {
+    font-size: 5rem;
+    margin-bottom: 16px;
+  }
+
+  .about-box-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .about-box-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .about-float {
+    position: absolute;
+    bottom: -24px; right: -24px;
+    background: var(--amber);
+    color: white;
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(224,123,42,0.35);
+  }
+
+  .about-float-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .about-float-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--light-text);
+    margin-bottom: 20px;
+  }
+
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 32px;
+  }
+
+  .highlight-item {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+
+  .highlight-dot {
+    width: 8px; height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .highlight-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--snow);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+  }
+
+  .contact-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(26,46,74,0.08);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--navy), #2a4a6b);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  .contact-item-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .contact-item-value a {
+    color: inherit; text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item-value a:hover { color: var(--amber); }
+
+  /* Contact Form */
+  .contact-form {
+    background: linear-gradient(135deg, var(--navy), var(--deep));
+    border-radius: 20px;
+    padding: 40px;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .form-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 28px;
+  }
+
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: white;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--amber);
+  }
+
+  .form-group select option { background: var(--navy); color: white; }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--amber), var(--gold));
+    color: var(--deep);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224,123,42,0.45);
+  }
+
+  /* ── SOCIAL STRIP ── */
+  .social-strip {
+    background: linear-gradient(135deg, var(--amber), var(--gold));
+    padding: 32px 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .social-strip-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .social-strip-text span {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    display: block;
+    font-weight: 500;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .social-links {
+    display: flex; gap: 12px;
+  }
+
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(15,29,46,0.15);
+    color: var(--deep);
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+
+  .social-btn:hover { background: rgba(15,29,46,0.25); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 40px 8% 24px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .footer-brand span {
+    color: var(--amber);
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+  }
+
+  .footer-nav {
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+
+  .footer-nav a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-nav a:hover { color: var(--amber); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-bottom-right {
+    color: var(--amber);
+    font-size: 0.8rem;
+  }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .why-card {
+    background: white;
+    border-radius: 14px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid rgba(26,46,74,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .why-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(26,46,74,0.1);
+  }
+
+  .why-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  .why-desc {
+    font-size: 0.83rem;
+    color: var(--light-text);
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    section { padding: 64px 5%; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { position: relative; bottom: auto; right: auto; margin-top: 40px; justify-content: flex-start; }
+    .hero-content { padding: 100px 5% 60px; }
+    .about-float { position: static; margin-top: 16px; display: inline-block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🏔️</div>
+    <div class="nav-logo-text">
+      Rana Tour & Travel
+      <span>Himachal Pradesh</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#fleet">Our Fleet</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Mountain SVG Background -->
+  <svg class="mountain-scene" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="400,50 600,380 200,380" fill="white" opacity="0.6"/>
+    <polygon points="550,100 720,380 380,380" fill="white" opacity="0.4"/>
+    <polygon points="200,150 420,380 -20,380" fill="white" opacity="0.3"/>
+    <polygon points="650,200 800,380 500,380" fill="white" opacity="0.25"/>
+    <rect x="0" y="360" width="800" height="140" fill="white" opacity="0.08"/>
+    <!-- Trees -->
+    <polygon points="80,340 95,300 110,340" fill="white" opacity="0.5"/>
+    <polygon points="130,350 148,305 166,350" fill="white" opacity="0.45"/>
+    <polygon points="680,340 695,298 710,340" fill="white" opacity="0.5"/>
+    <polygon points="720,355 740,308 760,355" fill="white" opacity="0.45"/>
+    <!-- Sun -->
+    <circle cx="400" cy="80" r="40" fill="#e07b2a" opacity="0.3"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌄 Explore Himachal Pradesh</div>
+    <h1 class="hero-title">
+      Journey Through<br>
+      <span class="highlight">The Mountains</span>
+    </h1>
+    <div class="hero-subtitle">Rana Tour & Travel</div>
+    <p class="hero-desc">
+      Your trusted travel partner in Dharamshala, Kangra. We offer premium car & bus tours, comfortable rides, and unforgettable experiences across the breathtaking landscapes of Himachal Pradesh.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Book Your Trip</a>
+      <a href="#fleet" class="btn-secondary">View Our Fleet</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Vehicle Types</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Safe Travel</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    ↓ Scroll
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="fleet-intro">
+    <div>
+      <div class="section-label">Our Vehicles</div>
+      <h2 class="section-title">Travel in <em>Comfort</em> & Style</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p style="max-width:360px; color:var(--light-text); font-size:0.9rem; line-height:1.7;">
+      From intimate car journeys to large group tours, we have the perfect vehicle for every trip and every group size.
+    </p>
+  </div>
+
+  <div class="fleet-grid">
+    <div class="fleet-card">
+      <div class="fleet-card-icon">🚗
+        <div class="fleet-card-badge">Available</div>
+      </div>
+      <div class="fleet-card-body">
+        <div class="fleet-card-title">Small Cars</div>
+        <div class="fleet-card-desc">Ideal for couples and small families. Comfortable, fuel-efficient, and perfect for winding mountain roads.</div>
+        <div class="fleet-capacity">👥 2–4 Passengers</div>
+      </div>
+    </div>
+
+    <div class="fleet-card">
+      <div class="fleet-card-icon">🚐
+        <div class="fleet-card-badge">Popular</div>
+      </div>
+      <div class="fleet-card-body">
+        <div class="fleet-card-title">7-Seater Cars</div>
+        <div class="fleet-card-desc">Perfect for small groups and family outings. Spacious interiors with ample luggage space for longer trips.</div>
+        <div class="fleet-capacity">👥 Up to 7 Passengers</div>
+      </div>
+    </div>
+
+    <div class="fleet-card">
+      <div class="fleet-card-icon">🚌
+        <div class="fleet-card-badge">Best Value</div>
+      </div>
+      <div class="fleet-card-body">
+        <div class="fleet-card-title">22-Seater Mini Bus</div>
+        <div class="fleet-card-desc">Great for medium groups, school trips, and corporate outings. Comfortable seating with large windows.</div>
+        <div class="fleet-capacity">👥 Up to 22 Passengers</div>
+      </div>
+    </div>
+
+    <div class="fleet-card">
+      <div class="fleet-card-icon">🚍
+        <div class="fleet-card-badge">Group Special</div>
+      </div>
+      <div class="fleet-card-body">
+        <div class="fleet-card-title">32 & 42-Seater Buses</div>
+        <div class="fleet-card-desc">Full-size coaches for large groups, religious tours, and weddings. Air-conditioned with reclining seats.</div>
+        <div class="fleet-capacity">👥 Up to 32–42 Passengers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div style="position:relative;z-index:1;">
+    <div class="section-label">Popular Routes</div>
+    <h2 class="section-title">Discover <em>Himachal</em></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-icon">🕌</div>
+      <div class="dest-name">Dharamshala</div>
+      <div class="dest-desc">The Little Lhasa of India. Explore McLeod Ganj, Tibetan temples, and the majestic Dhauladhar range.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">❄️</div>
+      <div class="dest-name">Manali</div>
+      <div class="dest-desc">Snow-capped peaks, Rohtang Pass, and adventure sports. The crown jewel of Himachal Pradesh.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">🌊</div>
+      <div class="dest-name">Kasol & Kheerganga</div>
+      <div class="dest-desc">Serene Parvati Valley, riverside camping, and scenic trekking routes through pine forests.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">🏛️</div>
+      <div class="dest-name">Kangra Fort</div>
+      <div class="dest-desc">One of India's oldest forts with panoramic views of the Kangra Valley and the Dhauladhar mountains.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">🛕</div>
+      <div class="dest-name">Jwala Ji Temple</div>
+      <div class="dest-desc">Sacred pilgrimage to the eternal flame temple, one of the 51 Shakti Peethas of Hinduism.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">🌿</div>
+      <div class="dest-name">Bir Billing</div>
+      <div class="dest-desc">World-class paragliding capital. Lush green meadows, monasteries, and breathtaking aerial views.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">🏔️</div>
+      <div class="dest-name">Shimla</div>
+      <div class="dest-desc">The Queen of Hills. Colonial charm, Mall Road shopping, and scenic toy train rides through the mountains.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon">🌅</div>
+      <div class="dest-name">Spiti Valley</div>
+      <div class="dest-desc">A high-altitude cold desert with ancient monasteries, frozen rivers, and otherworldly landscapes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-box-main">
+        <div class="about-logo-placeholder">🏔️</div>
+        <div class="about-box-tag">RANA TOUR & TRAVEL</div>
+        <div class="about-box-sub">Gharoh · Dharamshala · Kangra</div>
+        <div style="margin-top:20px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue';font-size:2rem;color:var(--gold);">10+</div>
+            <div style="font-size:0.7rem;opacity:0.5;letter-spacing:1px;text-transform:uppercase;">Years Experience</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue';font-size:2rem;color:var(--gold);">500+</div>
+            <div style="font-size:0.7rem;opacity:0.5;letter-spacing:1px;text-transform:uppercase;">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-float">
+        <div class="about-float-num">⭐ 5.0</div>
+        <div class="about-float-label">Customer Rating</div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Your Trusted <em>Travel Partner</em> in Kangra</h2>
+      <div class="section-divider"></div>
+
+      <p>
+        Rana Tour and Travels is a reputable travel agency located in Gharoh, Tehsil Dharamshala, District Kangra, Himachal Pradesh. We are conveniently located and easily accessible to all our customers.
+      </p>
+      <p>
+        We specialize in providing comprehensive travel services including car & bus tour packages, local taxi services, and customized itineraries tailored to your needs. Whether you're a solo traveler, a family, or a large group — we have the right vehicle and the right plan for you.
+      </p>
+
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <div class="highlight-text">Experienced & Licensed Drivers</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <div class="highlight-text">Well-Maintained Fleet</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <div class="highlight-text">Competitive & Transparent Pricing</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <div class="highlight-text">24/7 Customer Support</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <div class="highlight-text">Customized Tour Packages</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <div class="highlight-text">Local Expertise & Knowledge</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="background:var(--mist);">
+  <div style="text-align:center;max-width:600px;margin:0 auto 8px;">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Travel With <em>Confidence</em></h2>
+    <div class="section-divider" style="margin:0 auto 0;"></div>
+  </div>
+
+  <div class="why-grid" style="margin-top:48px;">
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">Safe & Reliable</div>
+      <div class="why-desc">All vehicles are regularly inspected and insured. Your safety is our topmost priority on every journey.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏰</div>
+      <div class="why-title">Always On Time</div>
+      <div class="why-desc">We value your time. Our drivers are punctual and professional, ensuring you reach your destination on schedule.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Best Rates</div>
+      <div class="why-desc">Competitive and transparent pricing with no hidden charges. Get the best value for your travel budget.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🗺️</div>
+      <div class="why-title">Local Expertise</div>
+      <div class="why-desc">Born and raised in Himachal, our team knows every road, every shortcut, and every hidden gem.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <div class="why-title">Easy Booking</div>
+      <div class="why-desc">Book with a simple phone call or WhatsApp message. Quick confirmation and hassle-free planning.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">Custom Packages</div>
+      <div class="why-desc">We design itineraries around your preferences, budget, and schedule — truly personalized travel.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Ready to <em>Explore?</em></h2>
+  <div class="section-divider"></div>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-title">Contact Information</div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone / WhatsApp</div>
+          <div class="contact-item-value"><a href="tel:8628831668">+91 86288 31668</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:arthakur22197@gmail.com">arthakur22197@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Gharoh, Tehsil Dharamshala,<br>District Kangra, Himachal Pradesh</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value"><a href="https://instagram.com/rana_tourandtravles_0103" target="_blank">@rana_tourandtravles_0103</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-item-label">Website</div>
+          <div class="contact-item-value"><a href="https://visitdharamshala.com" target="_blank">visitdharamshala.com</a></div>
+        </div>
+      </div>
+
+      <!-- Quick CTA -->
+      <div style="margin-top:32px; padding:24px; background:linear-gradient(135deg,var(--amber),var(--gold)); border-radius:14px; text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--deep); margin-bottom:8px;">Call Us Directly</div>
+        <div style="font-size:0.85rem; color:rgba(15,29,46,0.7); margin-bottom:16px;">Available 7 days a week, early morning to late night</div>
+        <a href="tel:8628831668" style="display:inline-block; background:var(--deep); color:white; padding:12px 28px; border-radius:8px; text-decoration:none; font-weight:700; font-size:1rem; letter-spacing:1px;">
+          📞 86288 31668
+        </a>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form">
+      <div class="form-title">Send an Enquiry</div>
+      <div class="form-subtitle">Fill in the form below and we'll get back to you promptly.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Rahul Sharma">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vehicle Type</label>
+          <select>
+            <option value="">Select Vehicle</option>
+            <option>Small Car</option>
+            <option>7-Seater Car</option>
+            <option>22-Seater Mini Bus</option>
+            <option>32-Seater Bus</option>
+            <option>42-Seater Bus</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Destination / Route</label>
+        <input type="text" placeholder="e.g. Dharamshala to Manali">
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your trip requirements, group size, special requests..."></textarea>
+      </div>
+
+      <button class="form-submit" onclick="alert('Thank you! We will contact you shortly on your phone number.')">
+        Send Enquiry →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL STRIP -->
+<div class="social-strip">
+  <div class="social-strip-text">
+    <span>Follow us for travel updates & offers</span>
+    Follow Rana Tour & Travel on Instagram
+  </div>
+  <div class="social-links">
+    <a href="https://instagram.com/rana_tourandtravles_0103" target="_blank" class="social-btn">
+      📸 @rana_tourandtravles_0103
+    </a>
+    <a href="https://visitdharamshala.com" target="_blank" class="social-btn">
+      🌐 visitdharamshala.com
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Rana Tour <span>&</span> Travel</div>
+      <div class="footer-tagline">Gharoh, Dharamshala, Kangra – Himachal Pradesh</div>
+    </div>
+    <nav class="footer-nav">
+      <a href="#fleet">Fleet</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#about">About</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Rana Tour & Travel. All rights reserved.</span>
+    <span class="footer-bottom-right">Made with ❤️ for Himachal Pradesh</span>
+  </div>
+</footer>
+
+<script>
+  // Generate random stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 4}s;
+      animation-duration: ${2 + Math.random() * 3}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+  });
+</script>
+</body>
+</html>
